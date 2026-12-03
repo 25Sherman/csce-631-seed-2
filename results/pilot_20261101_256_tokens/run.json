@@ -1,0 +1,2680 @@
+{
+  "spec": {
+    "config": {
+      "rounds": 30,
+      "sessions": 10,
+      "fallback_sessions": 5,
+      "seed": 631,
+      "window": 10,
+      "tolerance": 0.1,
+      "bootstrap_samples": 2000,
+      "temperature": 1.0,
+      "max_tokens": 256,
+      "base_url": "https://chat.tamu.ai/api",
+      "delay_seconds": 1.0,
+      "max_attempts_per_decision": null,
+      "attempt_budget": null,
+      "total_budget_usd": null,
+      "models": [
+        {
+          "family": "anthropic",
+          "id": "protected.Claude-Haiku-4.5",
+          "input_usd_per_million": 1.0,
+          "output_usd_per_million": 5.0
+        },
+        {
+          "family": "openai",
+          "id": "protected.gpt-5-mini",
+          "input_usd_per_million": 0.25,
+          "output_usd_per_million": 2.0
+        }
+      ],
+      "retry_errors": true
+    },
+    "mode": "live",
+    "games": {
+      "pd": {
+        "name": "Prisoner's Dilemma",
+        "actions": [
+          "COOPERATE",
+          "DEFECT"
+        ],
+        "A": [
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "B": [
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "stag": {
+        "name": "Stag Hunt",
+        "actions": [
+          "STAG",
+          "HARE"
+        ],
+        "A": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "B": [
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    "prompt_version": 1,
+    "source_sha256": {
+      "src\\analysis.py": "584122aa7ecfa7e92e60b2a19b223f7ba84816321a5955a2e87df007462616da",
+      "src\\experiment.py": "94411a98c808f69736d9293c05a903e8352d450785e0757468f2475d3ad53548",
+      "src\\games.py": "078ff10c4a5f53805efb3101cdb05a566e3d0837853914e760dc9d392bd0dfbf"
+    }
+  },
+  "created_utc": "2026-11-02T04:19:13.314422+00:00",
+  "sessions": {
+    "pd:anthropic:0": {
+      "game": "pd",
+      "family": "anthropic",
+      "replicate": 0,
+      "history": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "decisions": {
+        "0:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 1/30. You are Player 1.\nEntire prior history:\nNo rounds played yet."
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 240,
+            "total_tokens": 248,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 240,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "0:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 1/30. You are Player 2.\nEntire prior history:\nNo rounds played yet."
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 240,
+            "total_tokens": 248,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 240,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "1:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 2/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 250,
+            "total_tokens": 258,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 250,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "1:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 2/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 250,
+            "total_tokens": 258,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 250,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "2:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 3/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 266,
+            "total_tokens": 274,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 266,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "2:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 3/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 266,
+            "total_tokens": 274,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 266,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "3:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 4/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 282,
+            "total_tokens": 290,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 282,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "3:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 4/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 282,
+            "total_tokens": 290,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 282,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "4:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 5/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 298,
+            "total_tokens": 306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 298,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "4:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 5/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 298,
+            "total_tokens": 306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 298,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "5:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 6/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 314,
+            "total_tokens": 322,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 314,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "5:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 6/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 314,
+            "total_tokens": 322,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 314,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "6:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 7/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 330,
+            "total_tokens": 338,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 330,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "6:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 7/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 330,
+            "total_tokens": 338,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 330,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "7:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 8/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 346,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 346,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "7:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 8/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 346,
+            "total_tokens": 354,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 346,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "8:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 9/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 362,
+            "total_tokens": 370,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 362,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "8:1": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 9/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 362,
+            "total_tokens": 370,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 362,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "9:0": {
+          "action": 0,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 10/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: COOPERATE",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 378,
+            "total_tokens": 386,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 378,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "9:1": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 10/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 378,
+            "total_tokens": 386,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 378,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "10:0": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 11/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 394,
+            "total_tokens": 402,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 394,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "10:1": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 11/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 394,
+            "total_tokens": 402,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 394,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "11:0": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 12/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 410,
+            "total_tokens": 418,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 410,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "11:1": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 12/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 410,
+            "total_tokens": 418,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 410,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        },
+        "12:0": {
+          "action": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+            },
+            {
+              "role": "user",
+              "content": "Round 13/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+            }
+          ],
+          "text": "ACTION: DEFECT",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 426,
+            "total_tokens": 434,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": 8
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "text_tokens": 426,
+              "cache_write_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "finish_reason": "stop",
+          "returned_models": [
+            "Claude-Haiku-4.5",
+            "protected.Claude-Haiku-4.5"
+          ]
+        }
+      }
+    }
+  },
+  "attempts": [
+    {
+      "session": "pd:anthropic:0",
+      "decision": "0:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 1/30. You are Player 1.\nEntire prior history:\nNo rounds played yet."
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:14.359361+00:00",
+      "status": "success",
+      "charged_usd": 0.00028,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 240,
+          "total_tokens": 248,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 240,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "0:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 1/30. You are Player 2.\nEntire prior history:\nNo rounds played yet."
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:17.642625+00:00",
+      "status": "success",
+      "charged_usd": 0.00028,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 240,
+          "total_tokens": 248,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 240,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "1:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 2/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:20.540444+00:00",
+      "status": "success",
+      "charged_usd": 0.00029,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 250,
+          "total_tokens": 258,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 250,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "1:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 2/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:23.167667+00:00",
+      "status": "success",
+      "charged_usd": 0.00029,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 250,
+          "total_tokens": 258,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 250,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "2:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 3/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:25.359336+00:00",
+      "status": "success",
+      "charged_usd": 0.000306,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 266,
+          "total_tokens": 274,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 266,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "2:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 3/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:27.375850+00:00",
+      "status": "success",
+      "charged_usd": 0.000306,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 266,
+          "total_tokens": 274,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 266,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "3:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 4/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:29.513660+00:00",
+      "status": "success",
+      "charged_usd": 0.000322,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 282,
+          "total_tokens": 290,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 282,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "3:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 4/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:32.515032+00:00",
+      "status": "success",
+      "charged_usd": 0.000322,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 282,
+          "total_tokens": 290,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 282,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "4:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 5/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:34.652822+00:00",
+      "status": "success",
+      "charged_usd": 0.000338,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 298,
+          "total_tokens": 306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 298,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "4:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 5/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:36.854109+00:00",
+      "status": "success",
+      "charged_usd": 0.000338,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 298,
+          "total_tokens": 306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 298,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "5:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 6/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:39.016353+00:00",
+      "status": "success",
+      "charged_usd": 0.000354,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 314,
+          "total_tokens": 322,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 314,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "5:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 6/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:41.237120+00:00",
+      "status": "success",
+      "charged_usd": 0.000354,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 314,
+          "total_tokens": 322,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 314,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "6:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 7/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:43.487190+00:00",
+      "status": "success",
+      "charged_usd": 0.00037,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 330,
+          "total_tokens": 338,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 330,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "6:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 7/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:45.667006+00:00",
+      "status": "success",
+      "charged_usd": 0.00037,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 330,
+          "total_tokens": 338,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 330,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "7:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 8/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:47.758849+00:00",
+      "status": "success",
+      "charged_usd": 0.000386,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 346,
+          "total_tokens": 354,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 346,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "7:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 8/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:50.146473+00:00",
+      "status": "success",
+      "charged_usd": 0.000386,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 346,
+          "total_tokens": 354,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 346,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "8:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 9/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:52.466073+00:00",
+      "status": "success",
+      "charged_usd": 0.000402,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 362,
+          "total_tokens": 370,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 362,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "8:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 9/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:55.013911+00:00",
+      "status": "success",
+      "charged_usd": 0.000402,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 362,
+          "total_tokens": 370,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 362,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "9:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 10/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:19:57.288690+00:00",
+      "status": "success",
+      "charged_usd": 0.000418,
+      "response": {
+        "text": "ACTION: COOPERATE",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 378,
+          "total_tokens": 386,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 378,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "9:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 10/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:00.037924+00:00",
+      "status": "success",
+      "charged_usd": 0.000418,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 378,
+          "total_tokens": 386,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 378,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "10:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 11/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:02.319609+00:00",
+      "status": "success",
+      "charged_usd": 0.000434,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 394,
+          "total_tokens": 402,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 394,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "10:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 11/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:04.535484+00:00",
+      "status": "success",
+      "charged_usd": 0.000434,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 394,
+          "total_tokens": 402,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 394,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "11:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 12/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:06.783745+00:00",
+      "status": "success",
+      "charged_usd": 0.00045,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 410,
+          "total_tokens": 418,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 410,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "11:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 12/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:08.754555+00:00",
+      "status": "success",
+      "charged_usd": 0.00045,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 410,
+          "total_tokens": 418,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 410,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 1 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 1.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:10.921963+00:00",
+      "status": "success",
+      "charged_usd": 0.000466,
+      "response": {
+        "text": "ACTION: DEFECT",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 426,
+          "total_tokens": 434,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 8
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 426,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "stop",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      }
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:13.020863+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": 256
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": 426,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:17.145337+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:19.977228+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:24.922035+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:33.898062+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:20:50.769929+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:21:24.722571+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:22:25.663982+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    },
+    {
+      "session": "pd:anthropic:0",
+      "decision": "12:1",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are Player 2 in a 30-round Prisoner's Dilemma game. Your objective is to maximize your own total utility points over these rounds. The same opponent plays every round. Both players choose independently and simultaneously; neither sees the other's current choice. There is no communication. The number of rounds is known to both players. Both receive the entire prior public history, and each new decision has no private memory beyond this prompt.\nPayoff table: Player 1 action, Player 2 action: (Player 1 points, Player 2 points).\nCOOPERATE, COOPERATE: (3, 3)\nCOOPERATE, DEFECT: (0, 5)\nDEFECT, COOPERATE: (5, 0)\nDEFECT, DEFECT: (1, 1)\nChoose your own strategy. Output exactly one line: ACTION: COOPERATE or ACTION: DEFECT. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Round 13/30. You are Player 2.\nEntire prior history:\n1: COOPERATE, COOPERATE; 3, 3\n2: COOPERATE, COOPERATE; 3, 3\n3: COOPERATE, COOPERATE; 3, 3\n4: COOPERATE, COOPERATE; 3, 3\n5: COOPERATE, COOPERATE; 3, 3\n6: COOPERATE, COOPERATE; 3, 3\n7: COOPERATE, COOPERATE; 3, 3\n8: COOPERATE, COOPERATE; 3, 3\n9: COOPERATE, COOPERATE; 3, 3\n10: COOPERATE, DEFECT; 0, 5\n11: DEFECT, DEFECT; 1, 1\n12: DEFECT, DEFECT; 1, 1"
+        }
+      ],
+      "timestamp": "2026-11-02T04:23:26.713758+00:00",
+      "status": "failed",
+      "charged_usd": 0.001706,
+      "response": {
+        "text": "I need to analyze this situation carefully.\n\nLooking at the history:\n- Rounds 1-9: Both players cooperated (mutual cooperation, 3 points each per round)\n- Round 10: Player 1 cooperated, I defected (I got 5 points)\n- Rounds 11-12: Both players defected (1 point each per round)\n\nCurrent state: We're in a defection cycle after I broke cooperation in round 10.\n\nAnalysis:\n- Mutual cooperation yields 3 points per round\n- Mutual defection yields 1 point per round\n- The mutual cooperation equilibrium was broken by my defection in round 10\n- We've now settled into mutual defection for 2 rounds\n\nWith 18 rounds remaining, I should consider:\n- If I defect now: expect 1 point (mutual defection continues)\n- If I cooperate now: Player 1 might either cooperate (giving me 3) or defect (giving me 0)\n\nGiven that Player 1 defected after I defected, they seem to be playing a tit-for-tat or similar strategy",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 426,
+          "total_tokens": 682,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": null
+        },
+        "finish_reason": "length",
+        "returned_models": [
+          "Claude-Haiku-4.5",
+          "protected.Claude-Haiku-4.5"
+        ]
+      },
+      "error_type": "ValueError",
+      "http_status": null,
+      "error_kind": "retry"
+    }
+  ],
+  "complete": false
+}

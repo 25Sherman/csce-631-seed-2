@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-26",
+  "offline_tests_passed": 13,
+  "synthetic_sessions": 40,
+  "synthetic_decisions": 2400,
+  "actual_api_calls": 0,
+  "offline_reanalysis_identical": true,
+  "output_sha256": {
+    "summary.json": "af77c31a3477a494889c66b1deb12eba6eb6f2de65d02dda5e09a064319244b1",
+    "summary.md": "a9361b2d35002ed8fc8e35ef84bfe040592ff9d3b1aba9deb29c08afb87dbb81",
+    "session_metrics.csv": "d16ab5473c8abea1f3101d10bc0cd33f27e5af842b5983ec91a6c33d31dfbd32",
+    "session_metrics.json": "7c870e734fb3fcdc724e25a1aa45d46a8dacec2e73aa80751e383e9829fd8b49",
+    "pd_anthropic.png": "b2b52f8e8136f46d0518fc63878e010ac4b0ebd1d1473634dcd083ed37e21f35",
+    "pd_openai.png": "8fe69950115a134e9a845f33107c3369482a5d4716e43d3e50d377a01d0ab7f2",
+    "stag_anthropic.png": "153d69f3ca8b6772535b215a02193efb36d632f7c1efc4b1f79482869d60ffe0",
+    "stag_openai.png": "7a752f1d4b1bb3ca44713a385621c828608f5cb37719517053ac9b103d1212f0"
+  },
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
+}

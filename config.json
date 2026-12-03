@@ -1,0 +1,32 @@
+{
+  "rounds": 30,
+  "sessions": 10,
+  "fallback_sessions": 5,
+  "seed": 631,
+  "window": 10,
+  "tolerance": 0.1,
+  "bootstrap_samples": 2000,
+  "temperature": 1.0,
+  "max_tokens": 4096,
+  "base_url": "https://chat.tamu.ai/api",
+  "delay_seconds": 1.0,
+  "max_attempts_per_decision": null,
+  "attempt_budget": null,
+  "total_budget_usd": null,
+  "models": [
+    {
+      "family": "anthropic",
+      "id": "protected.Claude-Haiku-4.5",
+      "input_usd_per_million": 1.0,
+      "output_usd_per_million": 5.0
+    },
+    {
+      "family": "openai",
+      "id": "protected.gpt-5-mini",
+      "input_usd_per_million": 0.25,
+      "output_usd_per_million": 2.0
+    }
+  ],
+  "retry_errors": true,
+  "max_response_failures_per_decision": 3
+}
